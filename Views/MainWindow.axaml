@@ -14,34 +14,87 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainWindowViewModel/>
     </Design.DataContext>
-
-    <StackPanel>
-        <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        <TextBlock Text="{Binding Saludo}" />
-        <ComboBox Width="200" SelectedIndex="0"
-                  SelectedItem="{Binding Boli.Color}"
-                  ItemsSource="{Binding ListaColores}"
-                  HorizontalAlignment="Center"/>
-        <TextBox Width="200" 
-                 Margin="10"
-                 Text="{Binding Boli.Codigo}"/>
-        <CheckBox Content="Marcar si quieres"
-                  HorizontalAlignment="Center"
-                  Margin="10"
-                  Name="Condiciones"/>
+    <UniformGrid Columns="2">
+        <!-- Inicio Contenedor del formulario -->
+        <StackPanel>
+            <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Saludo}" HorizontalAlignment="Center"/>
+            <ComboBox Width="200" SelectedIndex="0"
+                      SelectedItem="{Binding Boli.Color}"
+                      ItemsSource="{Binding ListaColores}"
+                      HorizontalAlignment="Center"/>
+            <TextBox Width="200" 
+                     Margin="10"
+                     Text="{Binding Boli.Codigo}"/>
         
-        <TextBlock Text="{Binding Mensaje}"
-                   Margin="0"
-                   Foreground="DarkRed"
-                   HorizontalAlignment="Center"/>
+            <CheckBox HorizontalAlignment="Center"
+                      Margin="10"
+                      Command="{Binding 
+                  MostrarOpcionesAvanzadasCommand}"
+                      Content="Avanzadas"/>
         
-        <Button Width="200"
-                Margin="10"
-                Content="CREAR"
-                Command="{Binding MostrarBoliCommand}"
-                CommandParameter="{Binding ElementName=Condiciones, 
+            <StackPanel Orientation="Horizontal" 
+                        IsVisible="{Binding Avanzadas}"
+                        Width="200"
+                        HorizontalAlignment="Center">
+                <TextBox HorizontalAlignment="Center" 
+                         Margin="0,5,0,5" 
+                         Width="95"/>
+                <TextBox HorizontalAlignment="Center" 
+                         Margin="5,5,0,5" 
+                         Width="100"/>
+            </StackPanel>
+        
+            <CheckBox Content="Aceptar condiciones"
+                      HorizontalAlignment="Center"
+                      Margin="10"
+                      Name="Condiciones"/>
+        
+            <TextBlock Text="{Binding Mensaje}"
+                       Margin="0"
+                       Foreground="DarkRed"
+                       HorizontalAlignment="Center"/>
+        
+            <Button Width="200"
+                    Margin="10"
+                    Content="CREAR"
+                    Command="{Binding MostrarBoliCommand}"
+                    CommandParameter="{Binding ElementName=Condiciones, 
                 Path=IsChecked}"
-                HorizontalAlignment="Center"
-                HorizontalContentAlignment="Center"/>
-    </StackPanel>
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"/>
+        </StackPanel>
+        <!-- Fin Contenedor del formulario -->
+        
+        <!-- Inicio Contenedor consultas -->
+        <StackPanel>
+            <ComboBox ItemsSource=
+                      "{Binding 
+                      Boligrafos}"/>
+            <ListBox Background="Transparent" 
+                     ItemsSource="{Binding 
+                     Boligrafos, Mode=OneWay}"
+                     >
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="10" CornerRadius="10"
+                                BorderThickness="2">
+                            <StackPanel>
+                                <Image Width="50"
+                                    Source="avares://Bindings/Assets/boli.png"/>
+                                <TextBlock HorizontalAlignment="Center"
+                                           Text="{Binding Codigo}"/>
+                                <TextBlock HorizontalAlignment="Center"
+                                           Text="{Binding Color}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <!-- Fin Contenedor consultas -->
+    </UniformGrid>
+    
+    
+    
 </Window>

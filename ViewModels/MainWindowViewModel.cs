@@ -15,17 +15,56 @@ public partial class MainWindowViewModel : ViewModelBase
     // No tiene que tener get y set
     [ObservableProperty]
     private string mensaje  = string.Empty;
-   
-    public string Greeting { set; get; } = "hola pedro";
+
+    [ObservableProperty] private bool avanzadas = false;
+    
+    [ObservableProperty] private ObservableCollection<Boligrafo> boligrafos = new();
+    
+    public string Greeting { set; get; } = "FORMULARIO";
     public string Saludo { set; get; } = "Saludo para la clase";
     
-    public Boligrafo Boli {get; set;} = new();
+    [ObservableProperty]
+    private Boligrafo boli = new();
     
     public List<string> ListaColores { set; get; }
 
     public MainWindowViewModel()
     {
         CargarCombo();
+        CargarBolis();
+    }
+
+    private void CargarBolis()
+    {
+        Boligrafo boli = new Boligrafo();
+        boli.Codigo = "3214341";
+        boli.Color = "Verde";
+        Boligrafos.Add(boli);
+        
+        Boligrafo boli2 = new Boligrafo();
+        boli2.Codigo = "43dfg";
+        boli2.Color = "Azul";
+        Boligrafos.Add(boli2);
+        
+        Boligrafo boli3 = new Boligrafo();
+        boli3.Codigo = "423423";
+        boli3.Color = "Rojo";
+        Boligrafos.Add(boli3);
+        
+    }
+
+    [RelayCommand]
+    public void MostrarOpcionesAvanzadas()
+    {
+        if (Avanzadas)
+        {
+            Avanzadas = false;
+        }
+        else
+        {
+            Avanzadas = true;
+        }
+        
     }
     
     private void CargarCombo()
@@ -56,6 +95,8 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             Console.WriteLine(Boli.Codigo+" "+Boli.Color);
             Mensaje = String.Empty;
+            Boligrafos.Add(Boli);
+            Boli = new Boligrafo();
         }
         
     }
