@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Avalonia.Controls;
+using Avalonia.Media;
 using Bindings.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -20,11 +22,17 @@ public partial class MainWindowViewModel : ViewModelBase
     
     [ObservableProperty] private ObservableCollection<Boligrafo> boligrafos = new();
     
+    [ObservableProperty] private bool modoEditar = false;
+    [ObservableProperty] private bool modoCrear = true;
+    
+    
     public string Greeting { set; get; } = "FORMULARIO";
     public string Saludo { set; get; } = "Saludo para la clase";
     
     [ObservableProperty]
     private Boligrafo boli = new();
+
+    [ObservableProperty] private Boligrafo boliSeleccionado = new ();
     
     public List<string> ListaColores { set; get; }
 
@@ -54,6 +62,14 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    public void CargarBoliSeleccionado()
+    {
+        Boli = BoliSeleccionado;
+        ModoCrear = false;
+        ModoEditar = true;
+    }
+
+    [RelayCommand]
     public void MostrarOpcionesAvanzadas()
     {
         if (Avanzadas)
@@ -75,14 +91,37 @@ public partial class MainWindowViewModel : ViewModelBase
         };
         Boli.Color = ListaColores[0];
     }
+
+    [RelayCommand]
+    public void EstadoInicialCheck(object parameter)
+    {
+        // Castear el parametro a checkbox
+        CheckBox check =  (CheckBox)parameter;
+        
+        // Establecer valores iniciales
+        if (check.IsChecked == true)
+        {
+            check.Foreground = Brushes.Black;
+            check.FontWeight = FontWeight.Normal;
+        }
+        else
+        {
+            check.Foreground = Brushes.Red;
+            check.FontWeight = FontWeight.Bold;
+        }
+    }
     
     [RelayCommand]
     public void MostrarBoli(object parameter)
     {
-        if (parameter is false)
+        CheckBox check =  (CheckBox)parameter;
+        
+        if (check.IsChecked is false)
         {
             Mensaje = "Debes marcar el check";
             Console.WriteLine("Debes marcar el check");
+            check.Foreground = Brushes.Red;
+            check.FontWeight = FontWeight.Bold;
             return;
         }
         
@@ -93,10 +132,12 @@ public partial class MainWindowViewModel : ViewModelBase
         }
         else
         {
+            // SE CREA EL BOLI
             Console.WriteLine(Boli.Codigo+" "+Boli.Color);
             Mensaje = String.Empty;
             Boligrafos.Add(Boli);
             Boli = new Boligrafo();
+            check.IsChecked = false;
         }
         
     }

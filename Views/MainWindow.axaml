@@ -48,6 +48,8 @@
             <CheckBox Content="Aceptar condiciones"
                       HorizontalAlignment="Center"
                       Margin="10"
+                      Command="{Binding EstadoInicialCheckCommand}"
+                      CommandParameter="{Binding ElementName=Condiciones}"
                       Name="Condiciones"/>
         
             <TextBlock Text="{Binding Mensaje}"
@@ -58,11 +60,26 @@
             <Button Width="200"
                     Margin="10"
                     Content="CREAR"
+                    IsVisible="{Binding ModoCrear}"
                     Command="{Binding MostrarBoliCommand}"
-                    CommandParameter="{Binding ElementName=Condiciones, 
-                Path=IsChecked}"
+                    CommandParameter="{Binding ElementName=Condiciones}"
                     HorizontalAlignment="Center"
                     HorizontalContentAlignment="Center"/>
+            
+            <Button Width="200"
+                    IsVisible="{Binding ModoEditar}"
+                    Margin="10"
+                    Content="EDITAR"
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"/>
+            
+            <Button Width="200"
+                    IsVisible="{Binding ModoEditar}"
+                    Margin="10"
+                    Content="CANCELAR"
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"/>
+            
         </StackPanel>
         <!-- Fin Contenedor del formulario -->
         
@@ -71,17 +88,25 @@
             <ComboBox ItemsSource=
                       "{Binding 
                       Boligrafos}"/>
-            <ListBox Background="Transparent" 
+            <ListBox Background="Transparent"
+                     Height="350" 
+                     SelectedItem="{Binding BoliSeleccionado}"
                      ItemsSource="{Binding 
-                     Boligrafos, Mode=OneWay}"
-                     >
+                     Boligrafos}">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="DoubleTapped">
+                        <InvokeCommandAction 
+                            Command="{Binding CargarBoliSeleccionadoCommand }"/>
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Border Margin="10" CornerRadius="10"
                                 BorderThickness="2">
                             <StackPanel>
+                                
                                 <Image Width="50"
-                                    Source="avares://Bindings/Assets/boli.png"/>
+                                       Source="avares://Bindings/Assets/boli.png"/>
                                 <TextBlock HorizontalAlignment="Center"
                                            Text="{Binding Codigo}"/>
                                 <TextBlock HorizontalAlignment="Center"
