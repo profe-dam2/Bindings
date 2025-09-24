@@ -15,73 +15,107 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
     <UniformGrid Columns="2">
-        <!-- Inicio Contenedor del formulario -->
-        <StackPanel>
-            <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBlock Text="{Binding Saludo}" HorizontalAlignment="Center"/>
-            <ComboBox Width="200" SelectedIndex="0"
-                      SelectedItem="{Binding Boli.Color}"
-                      ItemsSource="{Binding ListaColores}"
-                      HorizontalAlignment="Center"/>
-            <TextBox Width="200" 
-                     Margin="10"
-                     Text="{Binding Boli.Codigo}"/>
-        
-            <CheckBox HorizontalAlignment="Center"
-                      Margin="10"
-                      Command="{Binding 
-                  MostrarOpcionesAvanzadasCommand}"
-                      Content="Avanzadas"/>
-        
-            <StackPanel Orientation="Horizontal" 
-                        IsVisible="{Binding Avanzadas}"
+        <Border Margin="30" CornerRadius="10"
+                Padding="15"
+                BorderBrush="Gray"
+                BoxShadow="10 10 5 2 DarkGray"
+                BorderThickness="1">
+            
+            <!-- Inicio Contenedor del formulario -->
+            <StackPanel>
+                <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Saludo}" HorizontalAlignment="Center"/>
+                <!-- Selector de colores -->
+                <ComboBox Width="200" SelectedIndex="0"
+                          SelectedItem="{Binding Boli.Color}"
+                          ItemsSource="{Binding ListaColores}"
+                          HorizontalAlignment="Center"/>
+                <!-- Entrada texto para codigo de boli -->
+                <TextBox Width="200" 
+                         Margin="10"
+                         Text="{Binding Boli.Codigo}"/>
+                
+                <!-- Selector de fecha -->
+                <CalendarDatePicker HorizontalAlignment="Center"
+                                    SelectedDate="{Binding Boli.Fecha}"
+                                    Width="200">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="SelectedDateChanged">
+                            <InvokeCommandAction Command="{Binding ComprobarFechaCommand}"/>
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </CalendarDatePicker>
+                
+                <!-- Check de opciones avanzadas -->
+                <CheckBox HorizontalAlignment="Center"
+                          Width="200"
+                          Margin="10"
+                          Command="{Binding 
+                      MostrarOpcionesAvanzadasCommand}"
+                          Content="Avanzadas"/>
+            
+                <StackPanel Orientation="Horizontal" 
+                            IsVisible="{Binding Avanzadas}"
+                            Width="200"
+                            HorizontalAlignment="Center">
+                    <TextBox HorizontalAlignment="Center" 
+                             Margin="0,5,0,5" 
+                             Width="95"/>
+                    <TextBox HorizontalAlignment="Center" 
+                             Margin="5,5,0,5" 
+                             Width="100"/>
+                </StackPanel>
+            
+                <CheckBox Content="Aceptar condiciones"
+                          HorizontalAlignment="Center"
+                          Width="200"
+                          Margin="0"
+                          Command="{Binding EstadoInicialCheckCommand}"
+                          CommandParameter="{Binding ElementName=Condiciones}"
+                          Name="Condiciones"/>
+            
+                <TextBlock Text="{Binding Mensaje}"
+                           Margin="0"
+                           Foreground="DarkRed"
+                           HorizontalAlignment="Center"/>
+                <Border CornerRadius="10"
+                        Padding="0"
                         Width="200"
-                        HorizontalAlignment="Center">
-                <TextBox HorizontalAlignment="Center" 
-                         Margin="0,5,0,5" 
-                         Width="95"/>
-                <TextBox HorizontalAlignment="Center" 
-                         Margin="5,5,0,5" 
-                         Width="100"/>
+                        Background="DarkBlue"
+                        BorderBrush="Gray"
+                        BoxShadow="10 10 5 2 DarkGray"
+                        BorderThickness="1">
+                    <Button Width="200"
+                            Margin="0"
+                            Background="Transparent"
+                            Content="CREAR"
+                            Foreground="AliceBlue"
+                            
+                            IsVisible="{Binding ModoCrear}"
+                            Command="{Binding MostrarBoliCommand}"
+                            CommandParameter="{Binding ElementName=Condiciones}"
+                            HorizontalAlignment="Center"
+                            HorizontalContentAlignment="Center"/>
+                </Border>
+                
+                
+                <Button Width="200"
+                        IsVisible="{Binding ModoEditar}"
+                        Margin="10"
+                        Content="EDITAR"
+                        HorizontalAlignment="Center"
+                        HorizontalContentAlignment="Center"/>
+                
+                <Button Width="200"
+                        IsVisible="{Binding ModoEditar}"
+                        Margin="10"
+                        Content="CANCELAR"
+                        HorizontalAlignment="Center"
+                        HorizontalContentAlignment="Center"/>
+                
             </StackPanel>
-        
-            <CheckBox Content="Aceptar condiciones"
-                      HorizontalAlignment="Center"
-                      Margin="10"
-                      Command="{Binding EstadoInicialCheckCommand}"
-                      CommandParameter="{Binding ElementName=Condiciones}"
-                      Name="Condiciones"/>
-        
-            <TextBlock Text="{Binding Mensaje}"
-                       Margin="0"
-                       Foreground="DarkRed"
-                       HorizontalAlignment="Center"/>
-        
-            <Button Width="200"
-                    Margin="10"
-                    Content="CREAR"
-                    IsVisible="{Binding ModoCrear}"
-                    Command="{Binding MostrarBoliCommand}"
-                    CommandParameter="{Binding ElementName=Condiciones}"
-                    HorizontalAlignment="Center"
-                    HorizontalContentAlignment="Center"/>
-            
-            <Button Width="200"
-                    IsVisible="{Binding ModoEditar}"
-                    Margin="10"
-                    Content="EDITAR"
-                    HorizontalAlignment="Center"
-                    HorizontalContentAlignment="Center"/>
-            
-            <Button Width="200"
-                    IsVisible="{Binding ModoEditar}"
-                    Margin="10"
-                    Content="CANCELAR"
-                    HorizontalAlignment="Center"
-                    HorizontalContentAlignment="Center"/>
-            
-        </StackPanel>
-        <!-- Fin Contenedor del formulario -->
+            <!-- Fin Contenedor del formulario -->
+        </Border>
         
         <!-- Inicio Contenedor consultas -->
         <StackPanel>
@@ -99,12 +133,22 @@
                             Command="{Binding CargarBoliSeleccionadoCommand }"/>
                     </EventTriggerBehavior>
                 </Interaction.Behaviors>
+                
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Margin="10" CornerRadius="10"
-                                BorderThickness="2">
+                        <Border Margin="0" CornerRadius="10"
+                                Padding="15"
+                                BorderBrush="Gray"
+                                BoxShadow="10 10 5 2 DarkGray"
+                                BorderThickness="1">
+                            
                             <StackPanel>
-                                
                                 <Image Width="50"
                                        Source="avares://Bindings/Assets/boli.png"/>
                                 <TextBlock HorizontalAlignment="Center"
